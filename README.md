@@ -1,0 +1,50 @@
+# solidping-arch
+
+A pacman repository for [SolidPing](https://github.com/fclairamb/solidping) on Arch Linux and its derivatives (CachyOS, EndeavourOS, Manjaro, Arch Linux ARM). It ships `solidping-bin`: the release binary, a systemd unit and a system user. Packages and databases are signed. Architectures: `x86_64`, `aarch64`, `riscv64`.
+
+## Install
+
+Trust the signing key (fingerprint `5750 3231 B9BC 8463 C99B  C310 87F4 C87E 4672 3C31`):
+
+```bash
+curl -fsSL https://fclairamb.github.io/solidping-arch/solidping.gpg | sudo pacman-key --add -
+sudo pacman-key --lsign-key 57503231B9BC8463C99BC31087F4C87E46723C31
+```
+
+Add the repository to `/etc/pacman.conf`:
+
+```ini
+[solidping]
+Server = https://fclairamb.github.io/solidping-arch/$arch
+```
+
+Install and start it:
+
+```bash
+sudo pacman -Sy solidping-bin
+sudo systemctl enable --now solidping
+```
+
+SolidPing listens on http://localhost:4000. Its data lives in `/var/lib/solidping`, and the first login is printed in `journalctl -u solidping`. `pacman -Syu` upgrades it with the rest of the system.
+
+## How it works
+
+- `solidping-bin/PKGBUILD` is a template: `pkgver` is the packaged SolidPing release, and `build.sh` fills the checksums from that release's `solidping-checksums.txt`.
+- Renovate bumps `pkgver` on each SolidPing release and automerges the PR once its build passes.
+- Each push to `main` runs `build.sh` (one package per architecture, signed, with `repo-add`), installs the result with pacman (`test.sh`), then publishes it to GitHub Pages. Only the current version is kept.
+- To republish the same version with a packaging fix, bump `pkgrel`. Reset it to 1 when `pkgver` moves.
+
+Build and test locally (needs Docker):
+
+```bash
+export GPG_PRIVATE_KEY="$(gopass show solidping/arch/gpg-private-key)"
+docker run --rm --platform linux/amd64 -e GPG_PRIVATE_KEY -v "$PWD:/src" -w /src archlinux:base-devel bash -c './build.sh && ./test.sh'
+```
+
+## Secrets
+
+- `GPG_PRIVATE_KEY` (repository secret): the armored signing key, from gopass `solidping/arch/gpg-private-key`. Its public half is `solidping.gpg`, the fingerprint is in gopass `solidping/arch/gpg-fingerprint`.
+
+## The AUR
+
+This repository exists because AUR account registration was closed in late 2026 (fclairamb/solidping#971). The AUR packaging lives in `deploy/aur/` of the main repository and does not depend on this one. Once `solidping-bin` is on the AUR, this repository can be archived. Both packages share the name `solidping-bin`, so users can move from one to the other.
