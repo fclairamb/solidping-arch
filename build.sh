@@ -88,6 +88,6 @@ done
 find "$out" -type l | while read -r link; do
   cp --remove-destination "$(readlink -f "$link")" "$link"
 done
-cp solidping.gpg "$out/"
+cp solidping.gpg index.html "$out/"
 
 echo "build.sh: solidping-bin $version in $out (${arches[*]}), signed: ${key:-no}"
