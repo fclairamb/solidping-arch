@@ -20,11 +20,11 @@
 
 <h2>Install</h2>
 <p>Trust the signing key (fingerprint <code>5750 3231 B9BC 8463 C99B C310 87F4 C87E 4672 3C31</code>):</p>
-<pre><code>curl -fsSL https://fclairamb.github.io/solidping-arch/solidping.gpg | sudo pacman-key --add -
+<pre><code>curl -fsSL https://arch.solidping.io/solidping.gpg | sudo pacman-key --add -
 sudo pacman-key --lsign-key 57503231B9BC8463C99BC31087F4C87E46723C31</code></pre>
 <p>Add the repository to <code>/etc/pacman.conf</code>:</p>
 <pre><code>[solidping]
-Server = https://fclairamb.github.io/solidping-arch/$arch</code></pre>
+Server = https://arch.solidping.io/$arch</code></pre>
 <p>Install and start it:</p>
 <pre><code>sudo pacman -Sy solidping-bin
 sudo systemctl enable --now solidping</code></pre>

@@ -7,7 +7,7 @@ A pacman repository for [SolidPing](https://github.com/fclairamb/solidping) on A
 Trust the signing key (fingerprint `5750 3231 B9BC 8463 C99B  C310 87F4 C87E 4672 3C31`):
 
 ```bash
-curl -fsSL https://fclairamb.github.io/solidping-arch/solidping.gpg | sudo pacman-key --add -
+curl -fsSL https://arch.solidping.io/solidping.gpg | sudo pacman-key --add -
 sudo pacman-key --lsign-key 57503231B9BC8463C99BC31087F4C87E46723C31
 ```
 
@@ -15,7 +15,7 @@ Add the repository to `/etc/pacman.conf`:
 
 ```ini
 [solidping]
-Server = https://fclairamb.github.io/solidping-arch/$arch
+Server = https://arch.solidping.io/$arch
 ```
 
 Install and start it:
@@ -32,6 +32,7 @@ SolidPing listens on http://localhost:4000. Its data lives in `/var/lib/solidpin
 - `solidping-bin/PKGBUILD` is a template: `pkgver` is the packaged SolidPing release, and `build.sh` fills the checksums from that release's `solidping-checksums.txt`.
 - Renovate bumps `pkgver` on each SolidPing release and automerges the PR once its build passes.
 - Each push to `main` runs `build.sh` (one package per architecture, signed, with `repo-add`), installs the result with pacman (`test.sh`), then publishes it to GitHub Pages. Only the current version is kept.
+- The site is served at `arch.solidping.io`: a CNAME to `fclairamb.github.io.` in the OVH zone of `solidping.io`, and the custom domain of this repository's Pages. Keep both while the repository is live, and delete the CNAME if Pages is ever turned off: a CNAME to GitHub Pages that no site claims can be taken over.
 - To republish the same version with a packaging fix, bump `pkgrel`. Reset it to 1 when `pkgver` moves.
 
 Build and test locally (needs Docker):
