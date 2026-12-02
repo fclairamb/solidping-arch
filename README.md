@@ -1,5 +1,7 @@
 # solidping-arch
 
+> **The canonical repository is now `https://pkg.solidping.io/arch/$arch`**, built by [fclairamb/solidping-packages](https://github.com/fclairamb/solidping-packages) with the deb, rpm and apk packages. It ships the same `solidping-bin`, signed with the same key, so switching is one line: in `/etc/pacman.conf`, replace `Server = https://arch.solidping.io/$arch` with `Server = https://pkg.solidping.io/arch/$arch`, then run `sudo pacman -Sy`. No new key to trust. `arch.solidping.io` keeps working for existing users.
+
 A pacman repository for [SolidPing](https://github.com/fclairamb/solidping) on Arch Linux and its derivatives (CachyOS, EndeavourOS, Manjaro, Arch Linux ARM). It ships `solidping-bin`: the release binary, a systemd unit and a system user. Packages and databases are signed. Architectures: `x86_64`, `aarch64`, `riscv64`.
 
 ## Install
@@ -15,7 +17,7 @@ Add the repository to `/etc/pacman.conf`:
 
 ```ini
 [solidping]
-Server = https://arch.solidping.io/$arch
+Server = https://pkg.solidping.io/arch/$arch
 ```
 
 Install and start it:
