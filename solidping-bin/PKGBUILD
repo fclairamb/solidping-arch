@@ -5,7 +5,7 @@ pkgname=solidping-bin
 # Bumped by Renovate on each SolidPing release. Reset pkgrel to 1 when it
 # moves; bump pkgrel alone to republish the same version with a packaging fix.
 # renovate: datasource=github-releases depName=fclairamb/solidping
-pkgver=0.62.1
+pkgver=0.64.0
 pkgrel=1
 pkgdesc='Distributed, self-hostable uptime monitoring (prebuilt binary)'
 arch=('x86_64' 'aarch64' 'riscv64')
